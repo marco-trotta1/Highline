@@ -297,28 +297,17 @@ function SessionDivider({
         : 'Market unchanged';
 
   return (
-    <div className="relative flex flex-col items-center justify-center gap-3 md:px-2">
-      <div className="h-px w-full bg-border/70 md:h-full md:w-px" />
+    <div className="relative flex flex-col items-center justify-center gap-3 md:px-4">
+      <div className="h-px w-full bg-border/70 md:absolute md:inset-y-0 md:left-1/2 md:h-full md:w-px md:-translate-x-1/2" />
       {delta == null ? null : (
         <div
-          className={`absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 rounded-md border px-3 py-2 text-center md:block ${toneClasses}`}
+          className={`relative w-full rounded-md border px-3 py-2 text-center md:w-auto ${toneClasses}`}
         >
           <div className="flex items-center justify-center gap-1.5 font-mono text-sm font-semibold tabular-nums">
             <ArrowIcon direction={delta >= 0 ? 'up' : 'down'} />
             {formatSignedCurrency(delta)}
           </div>
           <div className="mt-1 whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.12em]">
-            {label}
-          </div>
-        </div>
-      )}
-      {delta == null ? null : (
-        <div className={`w-full rounded-md border px-3 py-2 text-center md:hidden ${toneClasses}`}>
-          <div className="flex items-center justify-center gap-1.5 font-mono text-sm font-semibold tabular-nums">
-            <ArrowIcon direction={delta >= 0 ? 'up' : 'down'} />
-            {formatSignedCurrency(delta)}
-          </div>
-          <div className="mt-1 text-[10px] font-semibold uppercase tracking-[0.12em]">
             {label}
           </div>
         </div>
